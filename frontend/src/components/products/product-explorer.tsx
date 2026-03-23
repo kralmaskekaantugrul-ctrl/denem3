@@ -93,17 +93,19 @@ export function ProductExplorer({ products }: { products: Product[] }) {
                 <SlidersHorizontal className="size-4 text-sky-700 dark:text-sky-300" />
                 {copy.catalog.filtersTitle}
               </DialogTrigger>
-              <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
-                <DialogHeader>
-                  <DialogTitle>{copy.catalog.filtersTitle}</DialogTitle>
-                  <DialogDescription>{copy.catalog.description}</DialogDescription>
-                </DialogHeader>
-                <ProductFilterSidebar
-                  matchCount={filteredProducts.length}
-                  sticky={false}
-                  className="pb-2"
-                />
-              </DialogContent>
+              {mobileFiltersOpen ? (
+                <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+                  <DialogHeader>
+                    <DialogTitle>{copy.catalog.filtersTitle}</DialogTitle>
+                    <DialogDescription>{copy.catalog.description}</DialogDescription>
+                  </DialogHeader>
+                  <ProductFilterSidebar
+                    matchCount={filteredProducts.length}
+                    sticky={false}
+                    className="pb-2"
+                  />
+                </DialogContent>
+              ) : null}
             </Dialog>
 
             <DropdownMenu>
