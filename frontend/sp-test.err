@@ -1,0 +1,385 @@
+C:\Users\kralm\.codex\tmp\arg0\codex-arg065Zoh5 : The term 'C:\Users\kralm\.codex\tmp\arg0\codex-arg065Zoh5' is not rec
+ognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a pa
+th was included, verify that the path is correct and try again.
+At line:1 char:1
++ C:\Users\kralm\.codex\tmp\arg0\codex-arg065Zoh5;C:\Users\kralm\AppDat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...odex-arg065Zoh5:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Microsoft : The term 'C:\Users\kralm\AppData\Local\Programs\Microsoft' is not rec
+ognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a pa
+th was included, verify that the path is correct and try again.
+At line:1 char:49
++ ... ex-arg065Zoh5;C:\Users\kralm\AppData\Local\Programs\Microsoft VS Code ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...grams\Microsoft:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+x86 : The term 'x86' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the s
+pelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:123
++ ... ppData\Local\Programs\Microsoft VS Code;C:\Program Files (x86)\Common ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (x86:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\system32 : The term 'C:\Windows\system32' is not recognized as the name of a cmdlet, function, script file, 
+or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try
+ again.
+At line:1 char:162
++ ... s (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Wind ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\system32:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows : The term 'C:\Windows' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:182
++ ... mon Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Wind ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\Wbem : The term 'C:\Windows\System32\Wbem' is not recognized as the name of a cmdlet, function, scr
+ipt file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is corre
+ct and try again.
+At line:1 char:193
++ ... apath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Wind ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\System32\Wbem:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\WindowsPowerShell\v1.0\ : The term 'C:\Windows\System32\WindowsPowerShell\v1.0\' is not recognized 
+as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was i
+ncluded, verify that the path is correct and try again.
+At line:1 char:218
++ ... ows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Wind ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\Syst...owerShell\v1.0\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\OpenSSH\ : The term 'C:\Windows\System32\OpenSSH\' is not recognized as the name of a cmdlet, funct
+ion, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path 
+is correct and try again.
+At line:1 char:262
++ ... System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Prog ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\System32\OpenSSH\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:291
++ ... ndowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\M ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:345
++ ... Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\M ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:415
++ ... crosoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\d ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+x86 : The term 'x86' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the s
+pelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:458
++ ... 70\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Window ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (x86:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:508
++ ... (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\G ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Microsoft\WindowsApps : The term 'C:\Users\kralm\AppData\Local\Microsoft\WindowsApps' is n
+ot recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or i
+f a path was included, verify that the path is correct and try again.
+At line:1 char:532
++ ... iles\Go\bin;C:\Users\kralm\AppData\Local\Microsoft\WindowsApps;C:\Use ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...oft\WindowsApps:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Microsoft : The term 'C:\Users\kralm\AppData\Local\Programs\Microsoft' is not rec
+ognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a pa
+th was included, verify that the path is correct and try again.
+At line:1 char:583
++ ... t\WindowsApps;C:\Users\kralm\AppData\Local\Programs\Microsoft VS Code ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...grams\Microsoft:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Antigravity\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Antigravity\bin
+' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name
+, or if a path was included, verify that the path is correct and try again.
+At line:1 char:643
++ ... VS Code\bin;C:\Users\kralm\AppData\Local\Programs\Antigravity\bin;C:\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...Antigravity\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\spicetify : The term 'C:\Users\kralm\AppData\Local\spicetify' is not recognized as the nam
+e of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, v
+erify that the path is correct and try again.
+At line:1 char:697
++ ... ograms\Antigravity\bin;C:\Users\kralm\AppData\Local\spicetify;C:\User ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\AppData\Local\spicetify:String) [], CommandNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\.dotnet\tools : The term 'C:\Users\kralm\.dotnet\tools' is not recognized as the name of a cmdlet, funct
+ion, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path 
+is correct and try again.
+At line:1 char:736
++ ... rs\kralm\AppData\Local\spicetify;C:\Users\kralm\.dotnet\tools;C:\User ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\.dotnet\tools:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Windsurf\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Windsurf\bin' is n
+ot recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or i
+f a path was included, verify that the path is correct and try again.
+At line:1 char:765
++ ... otnet\tools;C:\Users\kralm\AppData\Local\Programs\Windsurf\bin;C:\Use ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...ms\Windsurf\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Kiro\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Kiro\bin' is not recog
+nized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path
+ was included, verify that the path is correct and try again.
+At line:1 char:816
++ ... s\Windsurf\bin;C:\Users\kralm\AppData\Local\Programs\Kiro\bin;C:\User ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...ograms\Kiro\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\go\bin : The term 'C:\Users\kralm\go\bin' is not recognized as the name of a cmdlet, function, script fi
+le, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and
+ try again.
+At line:1 char:863
++ ... s\kralm\AppData\Local\Programs\Kiro\bin;C:\Users\kralm\go\bin;c:\User ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\go\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+c:\Users\kralm\.vscode\extensions\openai.chatgpt-26.318.11754-win32-x64\bin\windows-x86_64=c:\Users\kralm\Desktop\kagan
+\.tools\nodejs; : The term 'c:\Users\kralm\.vscode\extensions\openai.chatgpt-26.318.11754-win32-x64\bin\windows-x86_64=
+c:\Users\kralm\Desktop\kagan\.tools\nodejs;' is not recognized as the name of a cmdlet, function, script file, or opera
+ble program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:885
++ ... ralm\go\bin;c:\Users\kralm\.vscode\extensions\openai.chatgpt-26.318.1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (c:\Users\kralm\...\.tools\nodejs;:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Microsoft : The term 'C:\Users\kralm\AppData\Local\Programs\Microsoft' is not rec
+ognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a pa
+th was included, verify that the path is correct and try again.
+At line:1 char:1072
++ ... ex-arg065Zoh5;C:\Users\kralm\AppData\Local\Programs\Microsoft VS Code ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...grams\Microsoft:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+x86 : The term 'x86' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the s
+pelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1146
++ ... ppData\Local\Programs\Microsoft VS Code;C:\Program Files (x86)\Common ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (x86:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\system32 : The term 'C:\Windows\system32' is not recognized as the name of a cmdlet, function, script file, 
+or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try
+ again.
+At line:1 char:1185
++ ... s (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Wind ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\system32:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows : The term 'C:\Windows' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1205
++ ... mon Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Wind ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\Wbem : The term 'C:\Windows\System32\Wbem' is not recognized as the name of a cmdlet, function, scr
+ipt file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is corre
+ct and try again.
+At line:1 char:1216
++ ... apath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Wind ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\System32\Wbem:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\WindowsPowerShell\v1.0\ : The term 'C:\Windows\System32\WindowsPowerShell\v1.0\' is not recognized 
+as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was i
+ncluded, verify that the path is correct and try again.
+At line:1 char:1241
++ ... ows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Wind ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\Syst...owerShell\v1.0\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Windows\System32\OpenSSH\ : The term 'C:\Windows\System32\OpenSSH\' is not recognized as the name of a cmdlet, funct
+ion, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path 
+is correct and try again.
+At line:1 char:1285
++ ... System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Prog ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Windows\System32\OpenSSH\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1314
++ ... ndowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\M ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1368
++ ... Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\M ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1438
++ ... crosoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\d ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+x86 : The term 'x86' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the s
+pelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1481
++ ... 70\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Window ...
++                                                               ~~~
+    + CategoryInfo          : ObjectNotFound: (x86:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Program : The term 'C:\Program' is not recognized as the name of a cmdlet, function, script file, or operable progra
+m. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1531
++ ... (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\G ...
++                                                        ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Microsoft\WindowsApps : The term 'C:\Users\kralm\AppData\Local\Microsoft\WindowsApps' is n
+ot recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or i
+f a path was included, verify that the path is correct and try again.
+At line:1 char:1555
++ ... iles\Go\bin;C:\Users\kralm\AppData\Local\Microsoft\WindowsApps;C:\Use ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...oft\WindowsApps:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Microsoft : The term 'C:\Users\kralm\AppData\Local\Programs\Microsoft' is not rec
+ognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a pa
+th was included, verify that the path is correct and try again.
+At line:1 char:1606
++ ... t\WindowsApps;C:\Users\kralm\AppData\Local\Programs\Microsoft VS Code ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...grams\Microsoft:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Antigravity\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Antigravity\bin
+' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name
+, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1666
++ ... VS Code\bin;C:\Users\kralm\AppData\Local\Programs\Antigravity\bin;C:\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...Antigravity\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\spicetify : The term 'C:\Users\kralm\AppData\Local\spicetify' is not recognized as the nam
+e of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, v
+erify that the path is correct and try again.
+At line:1 char:1720
++ ... ograms\Antigravity\bin;C:\Users\kralm\AppData\Local\spicetify;C:\User ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\AppData\Local\spicetify:String) [], CommandNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\.dotnet\tools : The term 'C:\Users\kralm\.dotnet\tools' is not recognized as the name of a cmdlet, funct
+ion, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path 
+is correct and try again.
+At line:1 char:1759
++ ... rs\kralm\AppData\Local\spicetify;C:\Users\kralm\.dotnet\tools;C:\User ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\.dotnet\tools:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Windsurf\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Windsurf\bin' is n
+ot recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or i
+f a path was included, verify that the path is correct and try again.
+At line:1 char:1788
++ ... otnet\tools;C:\Users\kralm\AppData\Local\Programs\Windsurf\bin;C:\Use ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...ms\Windsurf\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\AppData\Local\Programs\Kiro\bin : The term 'C:\Users\kralm\AppData\Local\Programs\Kiro\bin' is not recog
+nized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path
+ was included, verify that the path is correct and try again.
+At line:1 char:1839
++ ... s\Windsurf\bin;C:\Users\kralm\AppData\Local\Programs\Kiro\bin;C:\User ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\...ograms\Kiro\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+C:\Users\kralm\go\bin : The term 'C:\Users\kralm\go\bin' is not recognized as the name of a cmdlet, function, script fi
+le, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and
+ try again.
+At line:1 char:1886
++ ... s\kralm\AppData\Local\Programs\Kiro\bin;C:\Users\kralm\go\bin;c:\User ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\kralm\go\bin:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+c:\Users\kralm\.vscode\extensions\openai.chatgpt-26.318.11754-win32-x64\bin\windows-x86_64 : The term 'c:\Users\kralm\.
+vscode\extensions\openai.chatgpt-26.318.11754-win32-x64\bin\windows-x86_64' is not recognized as the name of a cmdlet, 
+function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the 
+path is correct and try again.
+At line:1 char:1908
++ ... ralm\go\bin;c:\Users\kralm\.vscode\extensions\openai.chatgpt-26.318.1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (c:\Users\kralm\...\windows-x86_64:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+node : The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+ spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:2000
++ ... ons\openai.chatgpt-26.318.11754-win32-x64\bin\windows-x86_64; node -v
++                                                                   ~~~~
+    + CategoryInfo          : ObjectNotFound: (node:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

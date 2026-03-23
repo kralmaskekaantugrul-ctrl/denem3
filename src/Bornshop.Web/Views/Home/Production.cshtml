@@ -1,0 +1,100 @@
+@model ProductionPageViewModel
+@{
+    ViewData["Title"] = "Uretim Yerimiz | Bornshop";
+    ViewData["Description"] = "Bornshop'un Turkiye ve Yunanistan arasinda kurgulanan uretim ve kalite akisi.";
+}
+
+<section class="hero hero--page">
+    <div class="hero__content" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p class="hero__lead">@Model.Hero.Description</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+    </div>
+
+    <div class="hero__visual" data-reveal>
+        @if (!string.IsNullOrWhiteSpace(Model.HeroVideoPath))
+        {
+            <div class="hero-video-card">
+                <video autoplay muted loop playsinline>
+                    <source src="@Model.HeroVideoPath" type="video/mp4" />
+                </video>
+                <span>Uretim alanindan akici bir kesit</span>
+            </div>
+        }
+        else
+        {
+            <div class="floating-panel">
+                <span class="floating-panel__tag">Iki Uretim Noktasi</span>
+                <h2>Atolye disiplini ile butik his ayni hatta bulusuyor.</h2>
+                <p>Kalite kontrol, paketleme ve teslimat mantigi her sipariste ayni standarda baglaniyor.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="location-grid">
+        @foreach (var location in Model.Locations)
+        {
+            <article class="location-card" data-reveal>
+                <span class="eyebrow">@location.Region</span>
+                <h2>@location.Title</h2>
+                <p>@location.Description</p>
+                <div class="location-card__meta">
+                    <strong>@location.Focus</strong>
+                    <span>@location.LeadTime</span>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">SUREC</span>
+        <h2>Uretimi anlatirken guven veren bir akislilik kuruyoruz</h2>
+    </div>
+
+    <div class="timeline">
+        @foreach (var step in Model.Steps)
+        {
+            <article class="timeline__item" data-reveal>
+                <span>@step.Step</span>
+                <h3>@step.Title</h3>
+                <p>@step.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="feature-grid">
+        @foreach (var note in Model.QualityNotes)
+        {
+            <article class="feature-card" data-reveal>
+                <span class="feature-card__index">@note.Eyebrow</span>
+                <h3>@note.Title</h3>
+                <p>@note.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+@if (Model.Gallery.Count > 0)
+{
+    <section class="content-section content-section--foam">
+        <div class="gallery-grid">
+            @foreach (var asset in Model.Gallery)
+            {
+                <figure class="gallery-card" data-reveal>
+                    <img src="@asset.RequestPath" alt="@asset.AltText" loading="lazy" />
+                    <figcaption>@asset.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}

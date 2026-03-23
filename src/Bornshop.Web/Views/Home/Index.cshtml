@@ -1,0 +1,152 @@
+@model HomePageViewModel
+@{
+    ViewData["Title"] = "Bornshop | Ege'den Avrupa'ya butik hediyelikler";
+    ViewData["Description"] = "Turkiye ve Yunanistan'daki uretim hatlarindan Avrupa'ya uzanan Bornshop vitrin deneyimi.";
+}
+
+<section class="hero hero--home">
+    <div class="hero__content" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p class="hero__lead">@Model.Hero.Description</p>
+
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+
+        <div class="stat-grid">
+            @foreach (var stat in Model.Stats)
+            {
+                <article class="stat-card" data-reveal>
+                    <strong>@stat.Value</strong>
+                    <span>@stat.Label</span>
+                    <p>@stat.Caption</p>
+                </article>
+            }
+        </div>
+    </div>
+
+    <div class="hero__visual" data-reveal>
+        @if (!string.IsNullOrWhiteSpace(Model.HeroVideoPath))
+        {
+            <div class="hero-video-card">
+                <video autoplay muted loop playsinline>
+                    <source src="@Model.HeroVideoPath" type="video/mp4" />
+                </video>
+                <span>Atolyeden kisa bir bakis</span>
+            </div>
+        }
+
+        <div class="floating-panel">
+            <span class="floating-panel__tag">Butik Seri</span>
+            <h2>Ferah, sicak ve raf degeri yuksek bir koleksiyon dili</h2>
+            <p>Uretim, sunum ve sevkiyat mantigini ayni dijital atmosferde bir araya getiriyoruz.</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">VITRIN YAKLASIMI</span>
+        <h2>Sadece urun gostermeyen, marka hissi kuran bir anasayfa</h2>
+    </div>
+
+    <div class="feature-grid">
+        @foreach (var item in Model.Highlights)
+        {
+            <article class="feature-card" data-reveal>
+                <span class="feature-card__index">@item.Eyebrow</span>
+                <h3>@item.Title</h3>
+                <p>@item.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">KOLEKSIYONLAR</span>
+        <h2>Urun kartlari SQL katalog yapisina uygun sekilde tasarlandi</h2>
+    </div>
+
+    <div class="product-grid">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <article class="product-card" data-reveal>
+                <div class="product-card__media @(product.ImagePath is null ? "product-card__media--placeholder" : "")">
+                    @if (product.ImagePath is not null)
+                    {
+                        <img src="@product.ImagePath" alt="@product.Name" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>Bornshop</span>
+                    }
+                </div>
+                <div class="product-card__body">
+                    <span class="pill">@product.Category</span>
+                    <h3>@product.Name</h3>
+                    <p>@product.Description</p>
+                    <strong>@product.Accent</strong>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">URETIM RITMI</span>
+        <h2>Tasarimdan sevkiyata uzanan net bir operasyon akisi</h2>
+    </div>
+
+    <div class="timeline">
+        @foreach (var step in Model.ProcessSteps)
+        {
+            <article class="timeline__item" data-reveal>
+                <span>@step.Step</span>
+                <h3>@step.Title</h3>
+                <p>@step.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+@if (Model.Gallery.Count > 0)
+{
+    <section class="content-section content-section--foam">
+        <div class="section-heading" data-reveal>
+            <span class="eyebrow">GALERI</span>
+            <h2>Mevcut fotograf klasorunden beslenen canli bir gorsel katman</h2>
+        </div>
+
+        <div class="gallery-grid">
+            @foreach (var asset in Model.Gallery)
+            {
+                <figure class="gallery-card" data-reveal>
+                    <img src="@asset.RequestPath" alt="@asset.AltText" loading="lazy" />
+                    <figcaption>@asset.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}
+
+<section class="content-section">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">SOSYAL MEDYA</span>
+        <h2>Site ile ayni estetik dilde ilerleyecek sosyal kanal omurgasi</h2>
+    </div>
+
+    <div class="social-grid">
+        @foreach (var platform in Model.SocialPlatforms)
+        {
+            <article class="social-card" data-reveal>
+                <span class="pill">@platform.Platform</span>
+                <h3>@platform.Status</h3>
+                <p>@platform.Summary</p>
+            </article>
+        }
+    </div>
+</section>

@@ -1,0 +1,81 @@
+@model AboutPageViewModel
+@{
+    ViewData["Title"] = "Hakkimizda | Bornshop";
+    ViewData["Description"] = "Bornshop'un marka hikayesi, uretim felsefesi ve Avrupa satis vizyonu.";
+}
+
+<section class="page-hero">
+    <div class="section-heading section-heading--left" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p>@Model.Hero.Description</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="story-grid">
+        @foreach (var story in Model.Stories)
+        {
+            <article class="story-card" data-reveal>
+                <span class="eyebrow">@story.Eyebrow</span>
+                <h2>@story.Title</h2>
+                <p>@story.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">DEGERLER</span>
+        <h2>Markanin gorsel dili ile operasyon mantigini ayni cizgide tutuyoruz</h2>
+    </div>
+
+    <div class="feature-grid">
+        @foreach (var value in Model.Values)
+        {
+            <article class="feature-card" data-reveal>
+                <span class="feature-card__index">@value.Eyebrow</span>
+                <h3>@value.Title</h3>
+                <p>@value.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+@if (Model.Gallery.Count > 0)
+{
+    <section class="content-section">
+        <div class="gallery-grid gallery-grid--compact">
+            @foreach (var asset in Model.Gallery)
+            {
+                <figure class="gallery-card" data-reveal>
+                    <img src="@asset.RequestPath" alt="@asset.AltText" loading="lazy" />
+                    <figcaption>@asset.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}
+
+<section class="content-section content-section--foam">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">PAZARLAR</span>
+        <h2>Uretim ve satis kurgusunu ulke bazli dusunuyoruz</h2>
+    </div>
+
+    <div class="coverage-grid">
+        @foreach (var item in Model.Coverage)
+        {
+            <article class="coverage-card" data-reveal>
+                <h3>@item.Region</h3>
+                <strong>@item.ShippingWindow</strong>
+                <p>@item.Note</p>
+            </article>
+        }
+    </div>
+</section>

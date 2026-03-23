@@ -1,0 +1,107 @@
+@model ContactPageViewModel
+@{
+    ViewData["Title"] = "Iletisim | Bornshop";
+    ViewData["Description"] = "Toplu siparis, ozel uretim ve Avrupa satis kurgusu icin Bornshop ile iletisime gecin.";
+}
+
+<section class="page-hero">
+    <div class="section-heading section-heading--left" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p>@Model.Hero.Description</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+    </div>
+</section>
+
+@if (TempData["ContactSuccess"] is string successMessage)
+{
+    <section class="notice-banner" data-reveal>
+        <p>@successMessage</p>
+    </section>
+}
+
+<section class="content-section">
+    <div class="channel-grid">
+        @foreach (var channel in Model.Channels)
+        {
+            <article class="channel-card" data-reveal>
+                <span class="eyebrow">@channel.Detail</span>
+                <h2>@channel.Title</h2>
+                <p>@channel.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">TESLIM KAPSAMI</span>
+        <h2>Satis ve sevkiyat planini bolge bazli dusebiliriz</h2>
+    </div>
+
+    <div class="coverage-grid">
+        @foreach (var item in Model.Coverage)
+        {
+            <article class="coverage-card" data-reveal>
+                <h3>@item.Region</h3>
+                <strong>@item.ShippingWindow</strong>
+                <p>@item.Note</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="contact-layout">
+        <div class="contact-card" data-reveal>
+            <span class="eyebrow">DEMO FORM</span>
+            <h2>Iletisim akisini hazir hale getirdik</h2>
+            <p>Bu form bu fazda arayuz ve sunucu dogrulamasini test eder. Bir sonraki fazda SQL kaydi, admin paneli ve e-posta bildirimi baglanacak.</p>
+        </div>
+
+        <form class="contact-form" asp-controller="Home" asp-action="Contact" method="post" data-reveal>
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <label>
+                <span>Ad Soyad</span>
+                <input asp-for="Form.FullName" />
+                <small asp-validation-for="Form.FullName"></small>
+            </label>
+
+            <label>
+                <span>E-posta</span>
+                <input asp-for="Form.Email" />
+                <small asp-validation-for="Form.Email"></small>
+            </label>
+
+            <label>
+                <span>Telefon</span>
+                <input asp-for="Form.Phone" />
+                <small asp-validation-for="Form.Phone"></small>
+            </label>
+
+            <label>
+                <span>Ulke</span>
+                <input asp-for="Form.Country" />
+                <small asp-validation-for="Form.Country"></small>
+            </label>
+
+            <label>
+                <span>Konu</span>
+                <input asp-for="Form.Subject" />
+                <small asp-validation-for="Form.Subject"></small>
+            </label>
+
+            <label class="contact-form__full">
+                <span>Mesaj</span>
+                <textarea asp-for="Form.Message" rows="6"></textarea>
+                <small asp-validation-for="Form.Message"></small>
+            </label>
+
+            <button class="button button--primary" type="submit">Form Akisini Test Et</button>
+        </form>
+    </div>
+</section>

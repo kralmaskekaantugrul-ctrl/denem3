@@ -1,0 +1,63 @@
+@model SocialPageViewModel
+@{
+    ViewData["Title"] = "Sosyal Medya | Bornshop";
+    ViewData["Description"] = "Bornshop'un sosyal medya entegrasyon mantigi ve icerik omurgasi.";
+}
+
+<section class="page-hero">
+    <div class="section-heading section-heading--left" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p>@Model.Hero.Description</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="social-grid social-grid--full">
+        @foreach (var platform in Model.Platforms)
+        {
+            <article class="social-card" data-reveal>
+                <span class="pill">@platform.Platform</span>
+                <h2>@platform.Status</h2>
+                <p>@platform.Summary</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">ICERIK DIREKLERI</span>
+        <h2>Her platform ayni marka atmosferini farkli ritimlerde tasiyacak</h2>
+    </div>
+
+    <div class="feature-grid">
+        @foreach (var pillar in Model.ContentPillars)
+        {
+            <article class="feature-card" data-reveal>
+                <span class="feature-card__index">@pillar.Eyebrow</span>
+                <h3>@pillar.Title</h3>
+                <p>@pillar.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+@if (Model.Gallery.Count > 0)
+{
+    <section class="content-section">
+        <div class="gallery-grid gallery-grid--compact">
+            @foreach (var asset in Model.Gallery)
+            {
+                <figure class="gallery-card" data-reveal>
+                    <img src="@asset.RequestPath" alt="@asset.AltText" loading="lazy" />
+                    <figcaption>@asset.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}

@@ -1,0 +1,22 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Bir hata olustu | Bornshop";
+}
+
+<section class="page-hero">
+    <div class="section-heading section-heading--left">
+        <span class="eyebrow">HATA</span>
+        <h1>Sayfa beklenmedik bir durumla karsilasti.</h1>
+        <p>Akis kesildi, ancak temel hata sayfasi hazir durumda. Sonraki fazlarda izleme ve loglama katmanini daha da guclendirecegiz.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p class="error-request-id">Istek Kimligi: <code>@Model.RequestId</code></p>
+        }
+
+        <div class="hero__actions">
+            <a class="button button--primary" asp-controller="Home" asp-action="Index">Anasayfaya Don</a>
+            <a class="button button--secondary" asp-controller="Home" asp-action="Contact">Iletisime Gec</a>
+        </div>
+    </div>
+</section>

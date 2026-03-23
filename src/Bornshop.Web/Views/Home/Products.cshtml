@@ -1,0 +1,88 @@
+@model ProductsPageViewModel
+@{
+    ViewData["Title"] = "Urunler | Bornshop";
+    ViewData["Description"] = "Dinamik SQL katalog yapisina uygun urun vitrinleri ve kategori sistemleri.";
+}
+
+<section class="page-hero">
+    <div class="section-heading section-heading--left" data-reveal>
+        <span class="eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p>@Model.Hero.Description</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionLabel</a>
+            <a class="button button--secondary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionLabel</a>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="product-grid product-grid--full">
+        @foreach (var product in Model.Collections)
+        {
+            <article class="product-card" data-reveal>
+                <div class="product-card__media @(product.ImagePath is null ? "product-card__media--placeholder" : "")">
+                    @if (product.ImagePath is not null)
+                    {
+                        <img src="@product.ImagePath" alt="@product.Name" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>Bornshop</span>
+                    }
+                </div>
+                <div class="product-card__body">
+                    <span class="pill">@product.Category</span>
+                    <h2>@product.Name</h2>
+                    <p>@product.Description</p>
+                    <strong>@product.Accent</strong>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section content-section--sand">
+    <div class="section-heading" data-reveal>
+        <span class="eyebrow">MALZEME VE SUNUM</span>
+        <h2>Farkli satis kanallari icin farkli urun karakterleri</h2>
+    </div>
+
+    <div class="material-grid">
+        @foreach (var material in Model.Materials)
+        {
+            <article class="material-card" data-reveal>
+                <h3>@material.Title</h3>
+                <p>@material.Description</p>
+                <span>@material.UseCase</span>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="trust-grid">
+        @foreach (var marker in Model.TrustMarkers)
+        {
+            <article class="trust-card" data-reveal>
+                <strong>@marker.Value</strong>
+                <p>@marker.Label</p>
+            </article>
+        }
+    </div>
+</section>
+
+@if (Model.Gallery.Count > 0)
+{
+    <section class="content-section content-section--foam">
+        <div class="gallery-grid">
+            @foreach (var asset in Model.Gallery)
+            {
+                <figure class="gallery-card" data-reveal>
+                    <img src="@asset.RequestPath" alt="@asset.AltText" loading="lazy" />
+                    <figcaption>@asset.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}

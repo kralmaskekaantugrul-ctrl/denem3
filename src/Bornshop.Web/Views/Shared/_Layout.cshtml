@@ -1,0 +1,83 @@
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+    string ActiveClass(string action) => currentAction == action ? "is-active" : string.Empty;
+    var title = ViewData["Title"]?.ToString() ?? "Bornshop";
+    var description = ViewData["Description"]?.ToString() ?? "Bornshop, Ege'nin ferahligini Avrupa'ya tasiyan butik magnet ve hediyelik vitrini.";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <meta name="description" content="@description" />
+    <link rel="stylesheet" href="~/assets/styles/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page-aura page-aura--one"></div>
+    <div class="page-aura page-aura--two"></div>
+
+    <header class="site-header" data-header>
+        <div class="site-header__bar">
+            <p>Ege'den Avrupa'ya butik magnet ve hediyelik koleksiyonlari</p>
+        </div>
+        <div class="site-header__inner">
+            <a class="brand-mark" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark__eyebrow">Bornshop</span>
+                <span class="brand-mark__title">Sunny keepsakes from the Aegean</span>
+            </a>
+
+            <button class="site-header__toggle" type="button" data-menu-toggle aria-label="Menuyu Ac" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="site-nav" data-nav>
+                <a class="site-nav__link @ActiveClass("Index")" asp-controller="Home" asp-action="Index">Anasayfa</a>
+                <a class="site-nav__link @ActiveClass("About")" asp-controller="Home" asp-action="About">Hakkimizda</a>
+                <a class="site-nav__link @ActiveClass("Products")" asp-controller="Home" asp-action="Products">Urunler</a>
+                <a class="site-nav__link @ActiveClass("Production")" asp-controller="Home" asp-action="Production">Uretim Yerimiz</a>
+                <a class="site-nav__link @ActiveClass("Social")" asp-controller="Home" asp-action="Social">Sosyal Medya</a>
+                <a class="site-nav__link @ActiveClass("Contact")" asp-controller="Home" asp-action="Contact">Iletisim</a>
+            </nav>
+
+            <a class="button button--primary site-header__cta" asp-controller="Home" asp-action="Contact">Teklif Al</a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__grid">
+            <div>
+                <p class="site-footer__eyebrow">Bornshop</p>
+                <h2>Ege'nin isigi ile kurulan premium hediyelik vitrini.</h2>
+                <p>Bu kurulum, SQL tabanli katalog ve siparis yonetimine gecmeden once markanin dijital atmosferini olusturan ilk canli temelidir.</p>
+            </div>
+            <div>
+                <p class="site-footer__eyebrow">Sayfalar</p>
+                <div class="site-footer__links">
+                    <a asp-controller="Home" asp-action="About">Hakkimizda</a>
+                    <a asp-controller="Home" asp-action="Products">Urunler</a>
+                    <a asp-controller="Home" asp-action="Production">Uretim</a>
+                    <a asp-controller="Home" asp-action="Social">Sosyal Medya</a>
+                    <a asp-controller="Home" asp-action="Contact">Iletisim</a>
+                </div>
+            </div>
+            <div>
+                <p class="site-footer__eyebrow">Operasyon</p>
+                <div class="site-footer__notes">
+                    <span>Turkiye ve Yunanistan uretim agi</span>
+                    <span>Avrupa satis akisina hazir altyapi</span>
+                    <span>Bir sonraki faz: SQL ve admin paneli</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="~/assets/scripts/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
