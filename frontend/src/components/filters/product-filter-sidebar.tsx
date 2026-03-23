@@ -83,7 +83,15 @@ function FilterSection({
   );
 }
 
-export function ProductFilterSidebar({ matchCount }: { matchCount: number }) {
+export function ProductFilterSidebar({
+  matchCount,
+  sticky = true,
+  className,
+}: {
+  matchCount: number;
+  sticky?: boolean;
+  className?: string;
+}) {
   const { language } = useSitePreferences();
   const copy = siteContent[language];
 
@@ -102,7 +110,13 @@ export function ProductFilterSidebar({ matchCount }: { matchCount: number }) {
   } = useProductFiltersStore();
 
   return (
-    <aside className="sticky top-28 grid gap-4 self-start">
+    <aside
+      className={cn(
+        "grid gap-4",
+        sticky ? "sticky top-28 self-start" : "",
+        className,
+      )}
+    >
       <div className="sea-panel overflow-hidden p-5">
         <div className="flex items-center justify-between gap-3">
           <div>

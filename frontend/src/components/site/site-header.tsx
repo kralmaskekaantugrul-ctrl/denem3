@@ -1,14 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Globe2, MoonStar, SunMedium } from "lucide-react";
+import { Globe2, Menu, MoonStar, SunMedium } from "lucide-react";
 
 import { logoutBackendSession } from "@/api/backend-panel";
 import { panelContent } from "@/content/panel-content";
 import { languageLabels, siteContent } from "@/content/site-content";
 import { BornshopLogo } from "@/components/site/bornshop-logo";
 import { useSitePreferences } from "@/components/site/site-preferences-provider";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useBornshopAppStore } from "@/store/use-bornshop-app-store";
 import type { SiteLanguage } from "@/types/site";
 
@@ -23,6 +32,7 @@ const compactLanguageLabels: Record<SiteLanguage, string> = {
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { language, setLanguage, theme, setTheme, hydrated } = useSitePreferences();
   const copy = siteContent[language];
   const panelCopy = panelContent[language];
@@ -44,10 +54,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 pt-4">
       <div className="site-container">
         <div className="header-shell px-4 py-4 lg:px-5">
-          <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-3">
-            <Link href="/" className="flex h-14 shrink-0 items-center gap-3 self-start lg:self-auto">
+          <div className="flex items-center justify-between gap-3 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-3">
+            <Link href="/" className="flex h-14 min-w-0 shrink-0 items-center gap-3">
               <BornshopLogo className="size-11" />
-              <p className="font-heading text-[1.9rem] leading-none tracking-[0.08em] whitespace-nowrap text-slate-950 dark:text-slate-50">
+              <p className="font-heading text-[1.6rem] leading-none tracking-[0.06em] whitespace-nowrap text-slate-950 dark:text-slate-50 sm:text-[1.9rem] sm:tracking-[0.08em]">
                 Bornshop
               </p>
             </Link>
@@ -74,7 +84,7 @@ export function SiteHeader() {
               </nav>
             </div>
 
-            <div className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 self-start lg:flex-nowrap lg:justify-end lg:self-auto">
+            <div className="hidden min-h-14 shrink-0 items-center gap-2 lg:flex lg:flex-nowrap lg:justify-end">
               <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/55 bg-white/72 p-1 shadow-sm dark:border-white/10 dark:bg-slate-900/70">
                 <button
                   type="button"
@@ -150,28 +160,121 @@ export function SiteHeader() {
                 </div>
               )}
             </div>
+
+            <div className="flex items-center gap-2 lg:hidden">
+              <div className="flex shrink-0 items-center gap-1 rounded-full border border-white/55 bg-white/72 p-1 shadow-sm dark:border-white/10 dark:bg-slate-900/70">
+                <button
+                  type="button"
+                  onClick={() => setTheme("summer")}
+                  className={`theme-chip ${theme === "summer" ? "theme-chip-active" : ""}`}
+                  aria-label="Light theme"
+                >
+                  <SunMedium className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme("winter")}
+                  className={`theme-chip ${theme === "winter" ? "theme-chip-active" : ""}`}
+                  aria-label="Dark theme"
+                >
+                  <MoonStar className="size-4" />
+                </button>
+              </div>
+
+              <label className="relative shrink-0">
+                <span className="sr-only">{copy.header.language}</span>
+                <Globe2 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-sky-700 dark:text-sky-300" />
+                <select
+                  value={language}
+                  onChange={(event) => setLanguage(event.target.value as SiteLanguage)}
+                  title={languageLabels[language]}
+                  className="h-10 w-[4.8rem] rounded-full border border-white/55 bg-white/75 pl-9 pr-6 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:border-white/10 dark:bg-slate-900/72 dark:text-slate-100"
+                >
+                  {languageOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {compactLanguageLabels[option]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <DialogTrigger className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/55 bg-white/75 text-slate-900 shadow-sm dark:border-white/10 dark:bg-slate-900/72 dark:text-slate-100">
+                  <Menu className="size-5" />
+                </DialogTrigger>
+                <DialogContent className="max-h-[85vh] overflow-y-auto rounded-[1.5rem] p-0 sm:max-w-md">
+                  <DialogHeader className="border-b border-white/10 p-5">
+                    <DialogTitle>Bornshop</DialogTitle>
+                    <DialogDescription>{copy.header.products}</DialogDescription>
+                  </DialogHeader>
+
+                  <div className="grid gap-3 p-5">
+                    {navItems.map((item) => {
+                      const active = pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`inline-flex h-11 items-center justify-center rounded-[0.9rem] px-4 text-sm font-semibold ${
+                            active
+                              ? "bg-sky-600 text-white dark:bg-sky-400 dark:text-slate-950"
+                              : "border border-white/45 bg-white/65 text-slate-800 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-100"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+
+                    {!hydrated ? (
+                      <div className="h-11 rounded-[0.9rem] border border-white/55 bg-white/65 dark:border-white/10 dark:bg-slate-900/72" />
+                    ) : !currentUser ? (
+                      <div className="grid gap-2 pt-2">
+                        <Link
+                          href="/login"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="inline-flex h-11 items-center justify-center rounded-[0.9rem] border border-white/55 bg-white/75 px-4 text-sm font-semibold text-slate-900 dark:border-white/10 dark:bg-slate-900/72 dark:text-slate-100"
+                        >
+                          {panelCopy.auth.login}
+                        </Link>
+                        <Link
+                          href="/register"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="inline-flex h-11 items-center justify-center rounded-[0.9rem] bg-sky-700 px-4 text-sm font-semibold text-white dark:bg-sky-400 dark:text-slate-950"
+                        >
+                          {panelCopy.auth.register}
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="grid gap-2 pt-2">
+                        <Link
+                          href={currentUser.role === "admin" ? "/admin" : "/dashboard"}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="inline-flex h-11 items-center justify-center rounded-[0.9rem] border border-white/55 bg-white/75 px-4 text-sm font-semibold text-slate-900 dark:border-white/10 dark:bg-slate-900/72 dark:text-slate-100"
+                        >
+                          {currentUser.role === "admin" ? panelCopy.auth.admin : panelCopy.auth.dashboard}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            logout();
+                            void logoutBackendSession();
+                            setMobileMenuOpen(false);
+                            router.push("/");
+                          }}
+                          className="inline-flex h-11 items-center justify-center rounded-[0.9rem] bg-slate-900 px-4 text-sm font-semibold text-white dark:bg-white dark:text-slate-950"
+                        >
+                          {panelCopy.auth.logout}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
         </div>
-
-        <nav className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:hidden">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold shadow-sm ${
-                  active
-                    ? "border-sky-600 bg-sky-600 text-white dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950"
-                    : "border-white/45 bg-white/65 text-slate-800 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-100"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
       </div>
     </header>
   );

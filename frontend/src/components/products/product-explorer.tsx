@@ -1,12 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownWideNarrow } from "lucide-react";
+import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react";
 
 import { siteContent, sortLabels } from "@/content/site-content";
 import { ProductFilterSidebar } from "@/components/filters/product-filter-sidebar";
 import { ProductCard } from "@/components/products/product-card";
 import { useSitePreferences } from "@/components/site/site-preferences-provider";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,6 +28,7 @@ import { useProductFiltersStore } from "@/store/use-product-filters";
 import type { Product } from "@/types/product";
 
 export function ProductExplorer({ products }: { products: Product[] }) {
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const { language } = useSitePreferences();
   const copy = siteContent[language];
 
@@ -62,7 +72,9 @@ export function ProductExplorer({ products }: { products: Product[] }) {
 
   return (
     <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
-      <ProductFilterSidebar matchCount={filteredProducts.length} />
+      <div className="hidden xl:block">
+        <ProductFilterSidebar matchCount={filteredProducts.length} />
+      </div>
 
       <div className="grid gap-5">
         <div className="sea-panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -75,31 +87,51 @@ export function ProductExplorer({ products }: { products: Product[] }) {
             </h3>
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100">
-              <ArrowDownWideNarrow className="size-4 text-sky-700 dark:text-sky-300" />
-              {copy.catalog.sortTrigger}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64">
-              <DropdownMenuLabel>{copy.catalog.sortMenuLabel}</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                value={sortBy}
-                onValueChange={(value) =>
-                  setSortBy(value as "featured" | "price-asc" | "price-desc")
-                }
-              >
-                <DropdownMenuRadioItem value="featured">
-                  {sortLabels[language].featured}
-                </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="price-asc">
-                  {sortLabels[language]["price-asc"]}
-                </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="price-desc">
-                  {sortLabels[language]["price-desc"]}
-                </DropdownMenuRadioItem>
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className="flex items-center gap-2">
+            <Dialog open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
+              <DialogTrigger className="inline-flex h-11 items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 text-sm font-semibold text-slate-900 shadow-sm xl:hidden dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100">
+                <SlidersHorizontal className="size-4 text-sky-700 dark:text-sky-300" />
+                {copy.catalog.filtersTitle}
+              </DialogTrigger>
+              <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+                <DialogHeader>
+                  <DialogTitle>{copy.catalog.filtersTitle}</DialogTitle>
+                  <DialogDescription>{copy.catalog.description}</DialogDescription>
+                </DialogHeader>
+                <ProductFilterSidebar
+                  matchCount={filteredProducts.length}
+                  sticky={false}
+                  className="pb-2"
+                />
+              </DialogContent>
+            </Dialog>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-100">
+                <ArrowDownWideNarrow className="size-4 text-sky-700 dark:text-sky-300" />
+                {copy.catalog.sortTrigger}
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64">
+                <DropdownMenuLabel>{copy.catalog.sortMenuLabel}</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  value={sortBy}
+                  onValueChange={(value) =>
+                    setSortBy(value as "featured" | "price-asc" | "price-desc")
+                  }
+                >
+                  <DropdownMenuRadioItem value="featured">
+                    {sortLabels[language].featured}
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="price-asc">
+                    {sortLabels[language]["price-asc"]}
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="price-desc">
+                    {sortLabels[language]["price-desc"]}
+                  </DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
