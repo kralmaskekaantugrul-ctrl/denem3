@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowDownWideNarrow, SlidersHorizontal } from "lucide-react";
 
 import { siteContent, sortLabels } from "@/content/site-content";
@@ -137,16 +136,10 @@ export function ProductExplorer({ products }: { products: Product[] }) {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
-          {filteredProducts.map((product, index) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
-              transition={{ duration: 0.45, delay: index * 0.03, ease: "easeOut" }}
-            >
+          {filteredProducts.map((product) => (
+            <div key={product.id}>
               <ProductCard product={product} />
-            </motion.div>
+            </div>
           ))}
         </div>
 

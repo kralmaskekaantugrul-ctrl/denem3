@@ -173,7 +173,11 @@ export const useBornshopAppStore = create<StoreState>()(
             editableContent: nextEditableContent,
           };
         }),
-      replaceCatalogData: ({ products, categories }) => set({ products, categories }),
+      replaceCatalogData: ({ products, categories }) =>
+        set((state) => ({
+          products: Array.isArray(products) ? products : state.products,
+          categories: Array.isArray(categories) ? categories : state.categories,
+        })),
       registerUser: (payload) => {
         const state = get();
         const fullName = normalizeText(payload.fullName);

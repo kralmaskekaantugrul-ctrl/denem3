@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Building2, Gift, Heart, Package2, Sparkles } from "lucide-react";
 
 import { siteContent, typeLabels } from "@/content/site-content";
@@ -73,7 +72,9 @@ export function ProductCatalogPage() {
   const siteCopy = siteContent[language];
   const currentUserId = useBornshopAppStore((state) => state.currentUserId);
   const favorites = useBornshopAppStore((state) => state.favorites);
-  const products = useBornshopAppStore((state) => state.products);
+  const products = useBornshopAppStore((state) =>
+    Array.isArray(state.products) ? state.products : [],
+  );
   const favoriteProducts = currentUserId && favorites.length > 0
     ? products.filter((product) => favorites.includes(product.id))
     : [];
@@ -89,13 +90,7 @@ export function ProductCatalogPage() {
       : "bg-[radial-gradient(circle_at_12%_15%,rgba(125,211,252,0.4),transparent_48%),radial-gradient(circle_at_82%_14%,rgba(253,224,71,0.3),transparent_42%)]";
 
   return (
-    <motion.section
-      className="section-space relative"
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-    >
+    <section className="section-space relative">
       <div
         className={`pointer-events-none absolute inset-x-0 top-8 -z-10 h-[26rem] rounded-[2.4rem] blur-3xl ${ambientGlowClass}`}
       />
@@ -192,6 +187,6 @@ export function ProductCatalogPage() {
       <div className="mt-10">
         <ProductExplorer products={products} />
       </div>
-    </motion.section>
+    </section>
   );
 }
